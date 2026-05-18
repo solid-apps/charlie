@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>charlie</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/xlogin"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>charlie</h1>
+      <span class="sub" id="sub">pod-resident bot</span>
+      <button class="topbar-btn" id="btn-settings" title="Settings">⚙</button>
+      <span class="topbar-id" id="topbar-id" hidden></span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="chat-wrap">
+      <div class="messages" id="messages">
+        <div class="empty" id="empty">Log in (bottom-right) and set your LLM key in settings to start.</div>
+      </div>
+
+      <form class="composer" id="composer">
+        <textarea id="input" placeholder="Talk to your bot…" rows="3" disabled></textarea>
+        <div class="composer-actions">
+          <span class="status" id="status">idle</span>
+          <button type="submit" class="btn-primary" id="btn-send" disabled>Send</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel">
+
+      <div class="card">
+        <div class="card-label">persona</div>
+        <div class="persona" id="persona">no SKILL.md found on this pod</div>
+        <a class="edit-link" id="edit-skill" href="#" hidden>edit SKILL.md →</a>
+      </div>
+
+      <div class="card">
+        <div class="card-label">tools</div>
+        <div class="tools" id="tools">—</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">history</div>
+        <div class="controls">
+          <button class="btn-ghost" id="btn-new">New chat</button>
+          <button class="btn-ghost" id="btn-clear">Clear all</button>
+        </div>
+      </div>
+
+      <div class="hint" id="hint">Bring-your-own Anthropic key (stored locally). LLM calls go direct from the browser.</div>
+
+    </aside>
+
+    <!-- Settings modal -->
+    <div class="modal" id="modal-settings" hidden>
+      <div class="modal-inner">
+        <h2>Settings</h2>
+
+        <label class="field">
+          <span>Anthropic API key</span>
+          <input id="cfg-key" type="password" placeholder="sk-ant-…">
+          <small>Stored in this browser's localStorage. Not sent anywhere except api.anthropic.com.</small>
+        </label>
+
+        <label class="field">
+          <span>Model</span>
+          <select id="cfg-model">
+            <option value="claude-sonnet-4-5">claude-sonnet-4-5</option>
+            <option value="claude-opus-4-5">claude-opus-4-5</option>
+            <option value="claude-haiku-4-5">claude-haiku-4-5</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Pod URL</span>
+          <input id="cfg-pod" type="text" placeholder="https://your-pod.example.com">
+          <small>For MCP tools + SKILL.md. Defaults to same origin as Charlie.</small>
+        </label>
+
+        <label class="field-check">
+          <input id="cfg-tools" type="checkbox" checked>
+          <span>Enable MCP tools</span>
+        </label>
+
+        <div class="modal-actions">
+          <button class="btn-ghost" id="btn-cancel">Cancel</button>
+          <button class="btn-primary" id="btn-save">Save</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

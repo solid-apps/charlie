@@ -275,6 +275,7 @@ main {
   justify-content: center;
   z-index: 100;
 }
+.modal[hidden] { display: none; }
 .modal-inner {
   background: var(--card);
   border: 1px solid var(--border);
